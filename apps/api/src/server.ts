@@ -1,10 +1,11 @@
 import express from "express";
 import dotenv from "dotenv";
-import { fileURLToPath } from "node:url";
+import path from "node:path";
+
 
 // Load environment variables before initializing Prisma.
 dotenv.config({
-  path: fileURLToPath(new URL("../../.env", import.meta.url)),
+  path: path.resolve(process.cwd(), ".env"),
 });
 
 // Dynamically import Prisma after environment variables are loaded.
@@ -13,6 +14,30 @@ const { prisma } = await import("./lib/prisma.js");
 const app = express();
 
 app.use(express.json());
+
+// Evaluation routes.
+const { default: evalRouter } = await import("./routes/eval.routes.js");
+app.use("/api/eval", evalRouter);
+
+// profile routes
+const { default: profileRouter } = await import("./routes/profile.routes.js");
+app.use("/api/profile", profileRouter);
+
+// restaurant routes
+const { default: restaurantRouter } = await import("./routes/restaurant.routes.js");
+app.use("/api/restaurants", restaurantRouter);
+
+//cart routes
+const { default: cartRouter } = await import("./routes/cart.routes.js");
+app.use("/api/cart", cartRouter);
+
+//order routes
+const { default: orderRouter } = await import("./routes/order.routes.js");
+app.use("/api/orders", orderRouter);
+
+//auth routes
+const { default: authRouter } = await import("./routes/auth.routes.js");
+app.use("/api/auth", authRouter);
 
 const PORT = Number(process.env.PORT) || 4000;
 

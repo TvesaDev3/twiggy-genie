@@ -111,6 +111,7 @@ export const UserPreferenceScalarFieldEnum = {
   userId: 'userId',
   diet: 'diet',
   allergens: 'allergens',
+  city: 'city',
   defaultBudget: 'defaultBudget',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

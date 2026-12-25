@@ -38,6 +38,7 @@ export type UserPreferenceMinAggregateOutputType = {
   id: string | null
   userId: string | null
   diet: $Enums.Diet | null
+  city: string | null
   defaultBudget: number | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -47,6 +48,7 @@ export type UserPreferenceMaxAggregateOutputType = {
   id: string | null
   userId: string | null
   diet: $Enums.Diet | null
+  city: string | null
   defaultBudget: number | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -57,6 +59,7 @@ export type UserPreferenceCountAggregateOutputType = {
   userId: number
   diet: number
   allergens: number
+  city: number
   defaultBudget: number
   createdAt: number
   updatedAt: number
@@ -76,6 +79,7 @@ export type UserPreferenceMinAggregateInputType = {
   id?: true
   userId?: true
   diet?: true
+  city?: true
   defaultBudget?: true
   createdAt?: true
   updatedAt?: true
@@ -85,6 +89,7 @@ export type UserPreferenceMaxAggregateInputType = {
   id?: true
   userId?: true
   diet?: true
+  city?: true
   defaultBudget?: true
   createdAt?: true
   updatedAt?: true
@@ -95,6 +100,7 @@ export type UserPreferenceCountAggregateInputType = {
   userId?: true
   diet?: true
   allergens?: true
+  city?: true
   defaultBudget?: true
   createdAt?: true
   updatedAt?: true
@@ -192,6 +198,7 @@ export type UserPreferenceGroupByOutputType = {
   userId: string
   diet: $Enums.Diet
   allergens: $Enums.Allergen[]
+  city: string
   defaultBudget: number | null
   createdAt: Date
   updatedAt: Date
@@ -225,6 +232,7 @@ export type UserPreferenceWhereInput = {
   userId?: Prisma.StringFilter<"UserPreference"> | string
   diet?: Prisma.EnumDietFilter<"UserPreference"> | $Enums.Diet
   allergens?: Prisma.EnumAllergenNullableListFilter<"UserPreference">
+  city?: Prisma.StringFilter<"UserPreference"> | string
   defaultBudget?: Prisma.IntNullableFilter<"UserPreference"> | number | null
   createdAt?: Prisma.DateTimeFilter<"UserPreference"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserPreference"> | Date | string
@@ -236,6 +244,7 @@ export type UserPreferenceOrderByWithRelationInput = {
   userId?: Prisma.SortOrder
   diet?: Prisma.SortOrder
   allergens?: Prisma.SortOrder
+  city?: Prisma.SortOrder
   defaultBudget?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -250,6 +259,7 @@ export type UserPreferenceWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.UserPreferenceWhereInput | Prisma.UserPreferenceWhereInput[]
   diet?: Prisma.EnumDietFilter<"UserPreference"> | $Enums.Diet
   allergens?: Prisma.EnumAllergenNullableListFilter<"UserPreference">
+  city?: Prisma.StringFilter<"UserPreference"> | string
   defaultBudget?: Prisma.IntNullableFilter<"UserPreference"> | number | null
   createdAt?: Prisma.DateTimeFilter<"UserPreference"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserPreference"> | Date | string
@@ -261,6 +271,7 @@ export type UserPreferenceOrderByWithAggregationInput = {
   userId?: Prisma.SortOrder
   diet?: Prisma.SortOrder
   allergens?: Prisma.SortOrder
+  city?: Prisma.SortOrder
   defaultBudget?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -279,6 +290,7 @@ export type UserPreferenceScalarWhereWithAggregatesInput = {
   userId?: Prisma.StringWithAggregatesFilter<"UserPreference"> | string
   diet?: Prisma.EnumDietWithAggregatesFilter<"UserPreference"> | $Enums.Diet
   allergens?: Prisma.EnumAllergenNullableListFilter<"UserPreference">
+  city?: Prisma.StringWithAggregatesFilter<"UserPreference"> | string
   defaultBudget?: Prisma.IntNullableWithAggregatesFilter<"UserPreference"> | number | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"UserPreference"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"UserPreference"> | Date | string
@@ -288,6 +300,7 @@ export type UserPreferenceCreateInput = {
   id?: string
   diet: $Enums.Diet
   allergens?: Prisma.UserPreferenceCreateallergensInput | $Enums.Allergen[]
+  city: string
   defaultBudget?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -299,6 +312,7 @@ export type UserPreferenceUncheckedCreateInput = {
   userId: string
   diet: $Enums.Diet
   allergens?: Prisma.UserPreferenceCreateallergensInput | $Enums.Allergen[]
+  city: string
   defaultBudget?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -308,6 +322,7 @@ export type UserPreferenceUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   diet?: Prisma.EnumDietFieldUpdateOperationsInput | $Enums.Diet
   allergens?: Prisma.UserPreferenceUpdateallergensInput | $Enums.Allergen[]
+  city?: Prisma.StringFieldUpdateOperationsInput | string
   defaultBudget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -319,6 +334,7 @@ export type UserPreferenceUncheckedUpdateInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   diet?: Prisma.EnumDietFieldUpdateOperationsInput | $Enums.Diet
   allergens?: Prisma.UserPreferenceUpdateallergensInput | $Enums.Allergen[]
+  city?: Prisma.StringFieldUpdateOperationsInput | string
   defaultBudget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -329,6 +345,7 @@ export type UserPreferenceCreateManyInput = {
   userId: string
   diet: $Enums.Diet
   allergens?: Prisma.UserPreferenceCreateallergensInput | $Enums.Allergen[]
+  city: string
   defaultBudget?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -338,6 +355,7 @@ export type UserPreferenceUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   diet?: Prisma.EnumDietFieldUpdateOperationsInput | $Enums.Diet
   allergens?: Prisma.UserPreferenceUpdateallergensInput | $Enums.Allergen[]
+  city?: Prisma.StringFieldUpdateOperationsInput | string
   defaultBudget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -348,6 +366,7 @@ export type UserPreferenceUncheckedUpdateManyInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   diet?: Prisma.EnumDietFieldUpdateOperationsInput | $Enums.Diet
   allergens?: Prisma.UserPreferenceUpdateallergensInput | $Enums.Allergen[]
+  city?: Prisma.StringFieldUpdateOperationsInput | string
   defaultBudget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -371,6 +390,7 @@ export type UserPreferenceCountOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   diet?: Prisma.SortOrder
   allergens?: Prisma.SortOrder
+  city?: Prisma.SortOrder
   defaultBudget?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -384,6 +404,7 @@ export type UserPreferenceMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   diet?: Prisma.SortOrder
+  city?: Prisma.SortOrder
   defaultBudget?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -393,6 +414,7 @@ export type UserPreferenceMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   diet?: Prisma.SortOrder
+  city?: Prisma.SortOrder
   defaultBudget?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -459,6 +481,7 @@ export type UserPreferenceCreateWithoutUserInput = {
   id?: string
   diet: $Enums.Diet
   allergens?: Prisma.UserPreferenceCreateallergensInput | $Enums.Allergen[]
+  city: string
   defaultBudget?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -468,6 +491,7 @@ export type UserPreferenceUncheckedCreateWithoutUserInput = {
   id?: string
   diet: $Enums.Diet
   allergens?: Prisma.UserPreferenceCreateallergensInput | $Enums.Allergen[]
+  city: string
   defaultBudget?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -493,6 +517,7 @@ export type UserPreferenceUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   diet?: Prisma.EnumDietFieldUpdateOperationsInput | $Enums.Diet
   allergens?: Prisma.UserPreferenceUpdateallergensInput | $Enums.Allergen[]
+  city?: Prisma.StringFieldUpdateOperationsInput | string
   defaultBudget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -502,6 +527,7 @@ export type UserPreferenceUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   diet?: Prisma.EnumDietFieldUpdateOperationsInput | $Enums.Diet
   allergens?: Prisma.UserPreferenceUpdateallergensInput | $Enums.Allergen[]
+  city?: Prisma.StringFieldUpdateOperationsInput | string
   defaultBudget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -514,6 +540,7 @@ export type UserPreferenceSelect<ExtArgs extends runtime.Types.Extensions.Intern
   userId?: boolean
   diet?: boolean
   allergens?: boolean
+  city?: boolean
   defaultBudget?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -525,6 +552,7 @@ export type UserPreferenceSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   userId?: boolean
   diet?: boolean
   allergens?: boolean
+  city?: boolean
   defaultBudget?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -536,6 +564,7 @@ export type UserPreferenceSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   userId?: boolean
   diet?: boolean
   allergens?: boolean
+  city?: boolean
   defaultBudget?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -547,12 +576,13 @@ export type UserPreferenceSelectScalar = {
   userId?: boolean
   diet?: boolean
   allergens?: boolean
+  city?: boolean
   defaultBudget?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserPreferenceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "diet" | "allergens" | "defaultBudget" | "createdAt" | "updatedAt", ExtArgs["result"]["userPreference"]>
+export type UserPreferenceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "diet" | "allergens" | "city" | "defaultBudget" | "createdAt" | "updatedAt", ExtArgs["result"]["userPreference"]>
 export type UserPreferenceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -573,6 +603,7 @@ export type $UserPreferencePayload<ExtArgs extends runtime.Types.Extensions.Inte
     userId: string
     diet: $Enums.Diet
     allergens: $Enums.Allergen[]
+    city: string
     defaultBudget: number | null
     createdAt: Date
     updatedAt: Date
@@ -1004,6 +1035,7 @@ export interface UserPreferenceFieldRefs {
   readonly userId: Prisma.FieldRef<"UserPreference", 'String'>
   readonly diet: Prisma.FieldRef<"UserPreference", 'Diet'>
   readonly allergens: Prisma.FieldRef<"UserPreference", 'Allergen[]'>
+  readonly city: Prisma.FieldRef<"UserPreference", 'String'>
   readonly defaultBudget: Prisma.FieldRef<"UserPreference", 'Int'>
   readonly createdAt: Prisma.FieldRef<"UserPreference", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"UserPreference", 'DateTime'>
