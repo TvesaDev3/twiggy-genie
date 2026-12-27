@@ -585,37 +585,19 @@ export function AppShell({ user, onLogout }: Props) {
               )}
             </div>
 
-            {approvalStage === "idle" && (
+            {/* {approvalStage === "idle" && (
               <button
                 type="button"
                 className="primary-button"
+                disabled={busy}
                 onClick={() => {
                   setActionError("");
-                  setApprovalStage("first");
+                  void confirmOrder();
                 }}
               >
-                Review and confirm
+                Place order
               </button>
-            )}
-
-            {approvalStage === "first" && (
-              <div className="approval-actions">
-                <button
-                  type="button"
-                  className="primary-button"
-                  onClick={() => void confirmOrder()}
-                >
-                  Approve order
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => void discardPendingOrder()}
-                >
-                  Cancel order preview
-                </button>
-              </div>
-            )}
+            )} */}
 
             {approvalStage === "additional" && (
               <div className="approval-actions">
@@ -817,32 +799,37 @@ export function AppShell({ user, onLogout }: Props) {
             >
               Clear cart
             </button>
+            
+            <button
+              type="button"
+              className="secondary-button"
+              disabled={busy || cart.loading || cartItems.length === 0}
+              onClick={() => {
+                setActionError("");
+                setConfirmationSuccess("");
+                setApprovalStage("idle");
+
+                void chat.send(
+                  "Preview my current cart now. Show the complete order breakdown, including subtotal, delivery fee, total and estimated delivery time. Do not place the order.",
+                );
+              }}
+            >
+              Preview order
+            </button>
 
             <button
               type="button"
               className="place-order-button"
-              disabled={busy || cart.loading}
+              disabled={
+                busy ||
+                cart.loading ||
+                !hasPendingOrder ||
+                approvalStage === "additional"
+              }
               onClick={() => {
-                if (hasPendingOrder) {
-                  setActionError("");
-
-                  if (
-                    isAdditionalApproval &&
-                    approvalStage === "additional"
-                  ) {
-                    void confirmOrder(true);
-                    return;
-                  }
-
-                  void confirmOrder();
-                  return;
-                }
-
                 setActionError("");
                 setConfirmationSuccess("");
-                void chat.send(
-                  "Please preview the current cart for an order. Do not place the order.",
-                );
+                void confirmOrder();
               }}
             >
               Place order
