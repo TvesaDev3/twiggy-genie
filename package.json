@@ -9,5 +9,9 @@
   "scripts": {
     "dev:web": "npm run dev --workspace=web",
     "build:web": "npm run build --workspace=web"
+  },
+   "overrides": {
+    "effect": "^3.22.1",
+    "mysql2": "^3.25.0"
   }
 }

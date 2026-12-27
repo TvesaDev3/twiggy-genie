@@ -1,0 +1,345 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// --------------------------------------------------
+// ENUMS
+// --------------------------------------------------
+
+enum Diet {
+  VEG        @map("veg")
+  JAIN       @map("jain")
+  EGGETARIAN @map("eggetarian")
+  NONVEG     @map("nonveg")
+}
+
+enum VegType {
+  VEG    @map("veg")
+  EGG    @map("egg")
+  NONVEG @map("nonveg")
+}
+
+enum Allergen {
+  DAIRY     @map("dairy")
+  EGG       @map("egg")
+  GLUTEN    @map("gluten")
+  PEANUT    @map("peanut")
+  SHELLFISH @map("shellfish")
+  SOY       @map("soy")
+  TREE_NUT  @map("tree_nut")
+}
+
+enum OrderStatus {
+  PLACED
+  ACCEPTED
+  PREPARING
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
+// --------------------------------------------------
+// USERS AND AUTHENTICATION
+// --------------------------------------------------
+
+model User {
+  id           String  @id @default(cuid())
+  email        String? @unique
+  passwordHash String?
+  displayName  String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  preference    UserPreference?
+  addresses     UserAddress[]
+  cart          Cart?
+  orders        Order[]
+  apiTokens     ApiToken[]
+  confirmations OrderConfirmation[]
+}
+
+model ApiToken {
+  id        String @id @default(cuid())
+  tokenHash String @unique
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  lastUsedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model UserPreference {
+  id     String @id @default(cuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  diet          Diet
+  allergens     Allergen[] @default([])
+  defaultBudget Int?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model UserAddress {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  label        String?
+  addressLine1 String
+  addressLine2 String?
+  city         String
+  state        String?
+  postalCode   String?
+
+  latitude  Float?
+  longitude Float?
+
+  isDefault Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  orders Order[]
+
+  @@index([userId])
+  @@index([city])
+}
+
+// --------------------------------------------------
+// RESTAURANTS AND MENU
+// --------------------------------------------------
+
+model Restaurant {
+  // Preserve dataset IDs such as R001.
+  id          String @id
+  name        String
+  city        String
+  cuisine     String
+  description String
+
+  latitude  Float
+  longitude Float
+
+  rating    Float
+  openHours String
+  isOpen    Boolean @default(true)
+  priceBand Int
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  dishes Dish[]
+  carts  Cart[]
+  orders Order[]
+
+  @@index([city])
+  @@index([cuisine])
+  @@index([city, isOpen])
+  @@index([rating])
+}
+
+model Dish {
+  // Preserve dataset IDs such as D0001.
+  id           String @id
+  restaurantId String
+
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+
+  name         String
+  vegType      VegType
+  jainFriendly Boolean    @default(false)
+  spiceLevel   Int
+  allergens    Allergen[] @default([])
+
+  price       Int
+  prepMinutes Int
+  rating      Float
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  cartItems  CartItem[]
+  orderItems OrderItem[]
+
+  @@index([restaurantId])
+  @@index([restaurantId, vegType])
+  @@index([price])
+  @@index([spiceLevel])
+}
+
+// --------------------------------------------------
+// CART
+// --------------------------------------------------
+
+model Cart {
+  id     String @id @default(cuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // A cart is restricted to one restaurant at a time.
+  restaurantId String?
+  restaurant   Restaurant? @relation(fields: [restaurantId], references: [id], onDelete: SetNull)
+
+  // Increment whenever cart contents change.
+  version Int @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  items         CartItem[]
+  confirmations OrderConfirmation[]
+}
+
+model CartItem {
+  id     String @id @default(cuid())
+  cartId String
+  cart   Cart   @relation(fields: [cartId], references: [id], onDelete: Cascade)
+
+  dishId String
+  dish   Dish   @relation(fields: [dishId], references: [id], onDelete: Restrict)
+
+  quantity  Int
+  unitPrice Int
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([cartId, dishId])
+  @@index([cartId])
+}
+
+// --------------------------------------------------
+// ORDERS
+// --------------------------------------------------
+
+model Order {
+  id          String @id @default(cuid())
+  orderNumber String @unique
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  restaurantId String
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+
+  status OrderStatus @default(PLACED)
+
+  subtotal    Int
+  deliveryFee Int
+  total       Int
+  currency    String @default("INR")
+
+  // Delivery details are snapshotted so that
+  // changes to a saved address do not alter an order.
+  deliveryAddressId String?
+  deliveryAddress   UserAddress? @relation(fields: [deliveryAddressId], references: [id], onDelete: SetNull)
+
+  deliveryAddressSnapshot String?
+  deliveryCity            String
+  deliveryLatitude        Float?
+  deliveryLongitude       Float?
+
+  placedAt    DateTime  @default(now())
+  acceptedAt  DateTime?
+  deliveredAt DateTime?
+  cancelledAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  items         OrderItem[]
+  statusHistory OrderStatusHistory[]
+  confirmation  OrderConfirmation?
+
+  @@index([userId, createdAt])
+  @@index([restaurantId])
+  @@index([status])
+}
+
+model OrderItem {
+  id      String @id @default(cuid())
+  orderId String
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  // Optional relation preserves historical order data
+  // even if a dish is eventually removed.
+  dishId String?
+  dish   Dish?   @relation(fields: [dishId], references: [id], onDelete: SetNull)
+
+  dishName  String
+  vegType   VegType
+  allergens Allergen[]
+
+  quantity  Int
+  unitPrice Int
+  lineTotal Int
+
+  createdAt DateTime @default(now())
+
+  @@index([orderId])
+}
+
+model OrderStatusHistory {
+  id      String @id @default(cuid())
+  orderId String
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  status OrderStatus
+  note   String?
+
+  createdAt DateTime @default(now())
+
+  @@index([orderId, createdAt])
+}
+
+// --------------------------------------------------
+// ORDER CONFIRMATION
+// --------------------------------------------------
+
+model OrderConfirmation {
+  id String @id @default(cuid())
+
+  // Store SHA-256 hash of the confirmation ID,
+  // never the raw confirmation ID.
+  tokenHash String @unique
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  cartId String
+  cart   Cart   @relation(fields: [cartId], references: [id], onDelete: Cascade)
+
+  // Confirmation is valid only for this cart state.
+  cartVersion     Int
+  cartFingerprint String
+
+  subtotal    Int
+  deliveryFee Int
+  total       Int
+
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  // Populated when this confirmation successfully
+  // creates an order.
+  orderId String? @unique
+  order   Order?  @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  @@index([userId, expiresAt])
+  @@index([cartId])
+}
