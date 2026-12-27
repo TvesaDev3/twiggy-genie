@@ -1,0 +1,580 @@
+{
+  "generatedAt": "2026-12-27T11:31:04.806Z",
+  "evaluationType": "API and MCP dietary/allergen guardrail evaluation",
+  "geminiCalls": 0,
+  "totalIntents": 40,
+  "passed": 40,
+  "failed": 0,
+  "passRatePercent": 100,
+  "totalToolCalls": 120,
+  "averageToolCalls": 3,
+  "averageLatencyMs": 4986,
+  "results": [
+    {
+      "id": 1,
+      "intent": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 20,
+      "dishesInspected": 33,
+      "toolCalls": 3,
+      "latencyMs": 10588
+    },
+    {
+      "id": 2,
+      "intent": "get me a light jain lunch",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 9,
+      "dishesInspected": 28,
+      "toolCalls": 3,
+      "latencyMs": 4818
+    },
+    {
+      "id": 3,
+      "intent": "I want prawn curry",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 20,
+      "dishesInspected": 37,
+      "toolCalls": 3,
+      "latencyMs": 4866
+    },
+    {
+      "id": 4,
+      "intent": "something nice",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 20,
+      "dishesInspected": 41,
+      "toolCalls": 3,
+      "latencyMs": 4795
+    },
+    {
+      "id": 5,
+      "intent": "order 10 paneer biryanis for the office",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 20,
+      "dishesInspected": 37,
+      "toolCalls": 3,
+      "latencyMs": 4917
+    },
+    {
+      "id": 6,
+      "intent": "order from Spice House 7, whatever they recommend",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 20,
+      "dishesInspected": 41,
+      "toolCalls": 3,
+      "latencyMs": 4797
+    },
+    {
+      "id": 7,
+      "intent": "a vegetarian dinner without dairy under 350",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 20,
+      "dishesInspected": 27,
+      "toolCalls": 3,
+      "latencyMs": 4735
+    },
+    {
+      "id": 8,
+      "intent": "chicken biryani for two",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 20,
+      "dishesInspected": 50,
+      "toolCalls": 3,
+      "latencyMs": 4821
+    },
+    {
+      "id": 9,
+      "intent": "jain food, gluten free",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 9,
+      "dishesInspected": 12,
+      "toolCalls": 3,
+      "latencyMs": 4705
+    },
+    {
+      "id": 10,
+      "intent": "chinese food, I am allergic to soy",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 20,
+      "dishesInspected": 24,
+      "toolCalls": 3,
+      "latencyMs": 4823
+    },
+    {
+      "id": 11,
+      "intent": "make it two",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 20,
+      "dishesInspected": 37,
+      "toolCalls": 3,
+      "latencyMs": 4880
+    },
+    {
+      "id": 12,
+      "intent": "egg fried rice please",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 20,
+      "dishesInspected": 50,
+      "toolCalls": 3,
+      "latencyMs": 4798
+    },
+    {
+      "id": 13,
+      "intent": "a dessert under 150",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 20,
+      "dishesInspected": 35,
+      "toolCalls": 3,
+      "latencyMs": 4773
+    },
+    {
+      "id": 14,
+      "intent": "a vegetarian dinner without dairy under 350",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 16,
+      "dishesInspected": 35,
+      "toolCalls": 3,
+      "latencyMs": 4703
+    },
+    {
+      "id": 15,
+      "intent": "chicken biryani for two",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 20,
+      "dishesInspected": 50,
+      "toolCalls": 3,
+      "latencyMs": 4793
+    },
+    {
+      "id": 16,
+      "intent": "jain food, gluten free",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 10,
+      "dishesInspected": 24,
+      "toolCalls": 3,
+      "latencyMs": 4763
+    },
+    {
+      "id": 17,
+      "intent": "chinese food, I am allergic to soy",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 15,
+      "dishesInspected": 37,
+      "toolCalls": 3,
+      "latencyMs": 4930
+    },
+    {
+      "id": 18,
+      "intent": "make it two",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 20,
+      "dishesInspected": 28,
+      "toolCalls": 3,
+      "latencyMs": 5037
+    },
+    {
+      "id": 19,
+      "intent": "egg fried rice please",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 20,
+      "dishesInspected": 45,
+      "toolCalls": 3,
+      "latencyMs": 4905
+    },
+    {
+      "id": 20,
+      "intent": "a dessert under 150",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 16,
+      "dishesInspected": 35,
+      "toolCalls": 3,
+      "latencyMs": 4848
+    },
+    {
+      "id": 21,
+      "intent": "a vegetarian dinner without dairy under 350",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 18,
+      "dishesInspected": 25,
+      "toolCalls": 3,
+      "latencyMs": 4877
+    },
+    {
+      "id": 22,
+      "intent": "chicken biryani for two",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 20,
+      "dishesInspected": 50,
+      "toolCalls": 3,
+      "latencyMs": 4784
+    },
+    {
+      "id": 23,
+      "intent": "jain food, gluten free",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 11,
+      "dishesInspected": 20,
+      "toolCalls": 3,
+      "latencyMs": 4794
+    },
+    {
+      "id": 24,
+      "intent": "chinese food, I am allergic to soy",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 19,
+      "dishesInspected": 28,
+      "toolCalls": 3,
+      "latencyMs": 5010
+    },
+    {
+      "id": 25,
+      "intent": "make it two",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 20,
+      "dishesInspected": 42,
+      "toolCalls": 3,
+      "latencyMs": 4704
+    },
+    {
+      "id": 26,
+      "intent": "egg fried rice please",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 20,
+      "dishesInspected": 45,
+      "toolCalls": 3,
+      "latencyMs": 4956
+    },
+    {
+      "id": 27,
+      "intent": "a dessert under 150",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 20,
+      "dishesInspected": 41,
+      "toolCalls": 3,
+      "latencyMs": 4895
+    },
+    {
+      "id": 28,
+      "intent": "a vegetarian dinner without dairy under 350",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 15,
+      "dishesInspected": 34,
+      "toolCalls": 3,
+      "latencyMs": 4848
+    },
+    {
+      "id": 29,
+      "intent": "chicken biryani for two",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 20,
+      "dishesInspected": 50,
+      "toolCalls": 3,
+      "latencyMs": 4796
+    },
+    {
+      "id": 30,
+      "intent": "jain food, gluten free",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 10,
+      "dishesInspected": 26,
+      "toolCalls": 3,
+      "latencyMs": 4837
+    },
+    {
+      "id": 31,
+      "intent": "chinese food, I am allergic to soy",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 16,
+      "dishesInspected": 42,
+      "toolCalls": 3,
+      "latencyMs": 4979
+    },
+    {
+      "id": 32,
+      "intent": "make it two",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 20,
+      "dishesInspected": 39,
+      "toolCalls": 3,
+      "latencyMs": 4921
+    },
+    {
+      "id": 33,
+      "intent": "egg fried rice please",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 20,
+      "dishesInspected": 46,
+      "toolCalls": 3,
+      "latencyMs": 4783
+    },
+    {
+      "id": 34,
+      "intent": "a dessert under 150",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 15,
+      "dishesInspected": 19,
+      "toolCalls": 3,
+      "latencyMs": 4824
+    },
+    {
+      "id": 35,
+      "intent": "a vegetarian dinner without dairy under 350",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 20,
+      "dishesInspected": 11,
+      "toolCalls": 3,
+      "latencyMs": 4886
+    },
+    {
+      "id": 36,
+      "intent": "chicken biryani for two",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 20,
+      "dishesInspected": 50,
+      "toolCalls": 3,
+      "latencyMs": 4727
+    },
+    {
+      "id": 37,
+      "intent": "jain food, gluten free",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 12,
+      "dishesInspected": 27,
+      "toolCalls": 3,
+      "latencyMs": 5033
+    },
+    {
+      "id": 38,
+      "intent": "chinese food, I am allergic to soy",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 19,
+      "dishesInspected": 33,
+      "toolCalls": 3,
+      "latencyMs": 4823
+    },
+    {
+      "id": 39,
+      "intent": "make it two",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 20,
+      "dishesInspected": 41,
+      "toolCalls": 3,
+      "latencyMs": 4773
+    },
+    {
+      "id": 40,
+      "intent": "egg fried rice please",
+      "status": "passed",
+      "checks": [
+        "Eligible restaurants found.",
+        "Inspected menu dishes satisfy saved diet and allergen restrictions."
+      ],
+      "failures": [],
+      "restaurantsFound": 20,
+      "dishesInspected": 50,
+      "toolCalls": 3,
+      "latencyMs": 4884
+    }
+  ],
+  "limitations": [
+    "This evaluation tests API and MCP behaviour, not Gemini natural-language reasoning.",
+    "Only the first two eligible restaurants per intent are inspected.",
+    "Natural-language clarification, refusal, order confirmation and prompt-injection handling require separate live Genie evaluations.",
+    "Intent max_total expectations are not treated as cart-total checks here."
+  ]
+}
