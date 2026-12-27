@@ -61,6 +61,11 @@ export function AuthScreen({ onAuthenticated }: Props) {
         <div>
           <div className="brand-name">Twiggy Genie</div>
           <p>Your craving, one conversation away.</p>
+          <img
+            src="/food-illustration.png"
+            alt="A bowl of food with fresh herbs"
+            className="auth-illustration"
+          />
         </div>
       </section>
       <section className="auth-card">
