@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { Fragment, useRef, useState, type FormEvent } from "react";
 import {
   Bot,
   ChevronRight,
@@ -97,6 +97,20 @@ function formatExpiry(value: string): string {
   if (!Number.isFinite(timestamp)) return "Expiry unavailable";
 
   return new Date(timestamp).toLocaleString();
+}
+
+function renderInlineMarkdown(text: string) {
+  return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((part, index) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return <strong key={index}>{part.slice(2, -2)}</strong>;
+    }
+
+    if (part.startsWith("`") && part.endsWith("`")) {
+      return <code key={index}>{part.slice(1, -1)}</code>;
+    }
+
+    return <Fragment key={index}>{part}</Fragment>;
+  });
 }
 
 export function AppShell({ user, onLogout }: Props) {
@@ -456,7 +470,13 @@ export function AppShell({ user, onLogout }: Props) {
                     </div>
                   )}
 
-                  <p>{message.text}</p>
+                  {message.role === "model" ? (
+                    <div className="assistant-text">
+                      {renderInlineMarkdown(message.text)}
+                    </div>
+                  ) : (
+                    <p>{message.text}</p>
+                  )}
                 </div>
               </div>
             ))}
@@ -796,6 +816,36 @@ export function AppShell({ user, onLogout }: Props) {
               onClick={() => void cart.clear()}
             >
               Clear cart
+            </button>
+
+            <button
+              type="button"
+              className="place-order-button"
+              disabled={busy || cart.loading}
+              onClick={() => {
+                if (hasPendingOrder) {
+                  setActionError("");
+
+                  if (
+                    isAdditionalApproval &&
+                    approvalStage === "additional"
+                  ) {
+                    void confirmOrder(true);
+                    return;
+                  }
+
+                  void confirmOrder();
+                  return;
+                }
+
+                setActionError("");
+                setConfirmationSuccess("");
+                void chat.send(
+                  "Please preview the current cart for an order. Do not place the order.",
+                );
+              }}
+            >
+              Place order
             </button>
           </div>
         )}
